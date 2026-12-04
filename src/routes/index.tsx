@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { AlertCard } from "@/components/AlertCard";
 import { FrontPageDisclaimer } from "@/components/FrontPageDisclaimer";
-import { PRICING_PLANS, YEARLY_DISCOUNT_PERCENT } from "@/data/plans";
+import { PricingSection } from "@/components/PricingSection";
 import { SAMPLE_ALERTS } from "@/data/sample-alerts";
 import { REGIONS, sortAlerts } from "@/lib/alerts";
 
@@ -154,63 +154,7 @@ function LandingPage() {
         </div>
       </section>
 
-      {/* Pricing teaser */}
-      <section className="border-t border-border bg-card/60 py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-              Plans
-            </p>
-            <h2 className="mt-3 font-serif text-3xl font-normal text-foreground sm:text-4xl">
-              Every region, every category. Pick how much of it you need.
-            </h2>
-            <p className="mt-3 text-sm text-muted-foreground">
-              7-day free trial available · Save {YEARLY_DISCOUNT_PERCENT}% with yearly billing ·
-              Cancel anytime.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {PRICING_PLANS.map((plan) => (
-              <div
-                key={plan.id}
-                className={`editorial-card flex flex-col justify-between p-6 ${
-                  plan.mostPopular ? "border-amber ring-1 ring-amber/30" : ""
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
-                      {plan.name}
-                    </span>
-                    {plan.mostPopular && (
-                      <span className="rounded-full bg-amber px-2.5 py-0.5 text-[11px] font-medium text-amber-foreground">
-                        Most popular
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground">{plan.tagline}</p>
-                  <p className="mt-4 font-serif text-4xl font-normal text-foreground">
-                    ${plan.monthlyPrice.toFixed(2)}
-                    <span className="font-sans text-sm text-muted-foreground"> / month</span>
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-muted-foreground uppercase">
-                    {plan.seats} {plan.seats === 1 ? "seat" : "seats"}
-                  </p>
-                  <ul className="mt-5 space-y-2 border-t border-border pt-4 text-sm text-foreground/90">
-                    {plan.features.slice(0, 4).map((feature) => (
-                      <li key={feature} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-amber" aria-hidden="true" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PricingSection />
 
       <FrontPageDisclaimer />
     </div>
