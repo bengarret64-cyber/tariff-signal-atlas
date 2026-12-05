@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { AlertCard } from "@/components/AlertCard";
 import { FilterBar } from "@/components/FilterBar";
 import { ImpactBadge } from "@/components/ImpactBadge";
-import { SAMPLE_ALERTS } from "@/data/sample-alerts";
+import { alertPreviewsOptions } from "@/lib/alerts.queries";
 import {
   DEFAULT_FILTERS,
   filterAndSortAlerts,
@@ -15,6 +16,7 @@ import {
 import type { AlertFilters } from "@/types/tariff";
 
 export const Route = createFileRoute("/blog/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(alertPreviewsOptions()),
   component: BlogIndexPage,
   head: () => ({
     meta: [
@@ -39,6 +41,7 @@ export const Route = createFileRoute("/blog/")({
 });
 
 function BlogIndexPage() {
+  const { data: alerts } = useSuspenseQuery(alertPreviewsOptions());
   const [filters, setFilters] = useState<AlertFilters>(DEFAULT_FILTERS);
 
   useEffect(() => {
@@ -60,8 +63,8 @@ function BlogIndexPage() {
   }
 
   const visiblePosts = useMemo(
-    () => filterAndSortAlerts(SAMPLE_ALERTS, filters),
-    [filters],
+    () => filterAndSortAlerts(alerts, filters),
+    [alerts, filters],
   );
 
   const [featuredPost, ...remainingPosts] = visiblePosts;
@@ -134,7 +137,7 @@ function BlogIndexPage() {
                 </h2>
 
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                  {featuredPost.summary}
+                  {featuredPost.summary || featuredPost.sections.whatChanged[0]}
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">

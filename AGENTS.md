@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Apply all database schema changes through Lovable's migration tool; keep roles separate from profiles and sensitive writes in verified server actions, because client-supplied billing or staff roles cannot be trusted.
+- Public alert reads use the bounded `public_alert_previews` function and the validated adapter; full report rows require paid-access RLS, so hiding text in the interface is never the access boundary.
+- Load alert data through route loaders and shared React Query options; never fall back to local samples on a database failure, because sample data must not masquerade as live reporting.
+- Use managed email delivery logs rather than a project email queue or duplicate email log table, because delivery and suppression are owned by the email service.

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, LockKeyhole } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { ImpactBadge } from "@/components/ImpactBadge";
 import { formatEffectiveDate } from "@/lib/alerts";
 import type { AlertPost } from "@/types/tariff";
@@ -41,7 +42,14 @@ export function AlertCard({ alert, compact = false, showDisclaimer = true }: Ale
           </Link>
         </h3>
 
-        {!compact && (
+        {!compact && alert.isLocked && !alert.summary ? (
+          <div className="mt-2.5 flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
+            <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <Button asChild variant="link" className="h-auto whitespace-normal p-0 text-left text-sm text-muted-foreground">
+              <Link to="/pricing">Subscribe to read the full alert</Link>
+            </Button>
+          </div>
+        ) : !compact && (
           <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
             {alert.summary}
           </p>

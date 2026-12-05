@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { AlertCard } from "@/components/AlertCard";
 import { FilterBar } from "@/components/FilterBar";
-import { SAMPLE_ALERTS } from "@/data/sample-alerts";
+import { alertPreviewsOptions } from "@/lib/alerts.queries";
 import {
   DEFAULT_FILTERS,
   filterAndSortAlerts,
@@ -12,6 +13,7 @@ import {
 import type { AlertFilters } from "@/types/tariff";
 
 export const Route = createFileRoute("/feed")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(alertPreviewsOptions()),
   component: FeedPage,
   head: () => ({
     meta: [
@@ -36,6 +38,7 @@ export const Route = createFileRoute("/feed")({
 });
 
 function FeedPage() {
+  const { data: alerts } = useSuspenseQuery(alertPreviewsOptions());
   const [filters, setFilters] = useState<AlertFilters>(DEFAULT_FILTERS);
 
   useEffect(() => {
@@ -57,8 +60,8 @@ function FeedPage() {
   }
 
   const visibleAlerts = useMemo(
-    () => filterAndSortAlerts(SAMPLE_ALERTS, filters),
-    [filters],
+    () => filterAndSortAlerts(alerts, filters),
+    [alerts, filters],
   );
 
   return (

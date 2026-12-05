@@ -1,12 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { AlertCard } from "@/components/AlertCard";
 import { FrontPageDisclaimer } from "@/components/FrontPageDisclaimer";
 import { PricingSection } from "@/components/PricingSection";
-import { SAMPLE_ALERTS } from "@/data/sample-alerts";
+import { alertPreviewsOptions } from "@/lib/alerts.queries";
 import { REGIONS, sortAlerts } from "@/lib/alerts";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(alertPreviewsOptions()),
   component: LandingPage,
   head: () => ({
     meta: [
@@ -52,8 +54,9 @@ const HOW_IT_WORKS = [
 ];
 
 function LandingPage() {
+  const { data: alerts } = useSuspenseQuery(alertPreviewsOptions());
   const highImpactAlerts = sortAlerts(
-    SAMPLE_ALERTS.filter((alert) => alert.impactLevel === "high" && alert.status === "published"),
+    alerts.filter((alert) => alert.impactLevel === "high" && alert.status === "published"),
     "effective-date",
   ).slice(0, 3);
 

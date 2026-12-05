@@ -11,7 +11,7 @@ export type AlertCategory =
   | "Customs procedures"
   | "Rules of origin";
 
-export type AlertStatus = "draft" | "published";
+export type AlertStatus = "draft" | "scheduled" | "published" | "archived";
 
 export type AlertSortOption =
   | "impact-medium-high"
@@ -51,6 +51,7 @@ export interface AlertPost {
   coverImage?: string;
   status: AlertStatus;
   isSample?: boolean;
+  isLocked?: boolean;
   createdBy: string;
   updatedAt: string;
 }

@@ -1,4 +1,4 @@
-# Tariff Signal Atlas
+# TariffWire
 
 TARIFFWIRE - FULL BUILD PROMPT FOR LOVABLE
 ==========================================
@@ -234,3 +234,27 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Phase 2 database checkpoint
+
+Lovable Cloud is connected. All nine existing demonstration reports were imported into `alerts` with `is_sample = true`. Landing, feed, blog and report previews now read Cloud data; there is no fallback to hardcoded reports on a failed request.
+
+Public reads use a bounded, explicitly projected `public_alert_previews` function. Anonymous clients cannot read full `alerts` rows. Signed-in clients need an active subscription, a valid trial, or the three-day failed-payment grace period; staff can also read drafts. Subscriber full-report loading will be wired with the authentication screens in the next checkpoint.
+
+The database contains profiles, separate roles, subscriptions, teams, invites, watchlists, bookmarks, assignments, preferences, legal/consent records, contacts and protected integration/audit records. Creating these structures does not mean their screens or external-service flows are implemented. Signup, checkout, admin, digest sending and owner-only invitation acceptance remain unfinished; see `roadmap.md`.
+
+`/pricing` currently renders the existing cards and comparison matrix without taking payments. The existing monthly prices, seat counts, monthly/yearly switch and 17% discount are unchanged. Stripe prices, checkout, FAQ and billing portal remain pending. Legal documents remain placeholders requiring qualified legal review.
+
+### Environment configuration
+
+- Browser: generated `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` in the managed `.env` (public configuration, committed for publish).
+- Server: managed `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`; never copy these into browser code or logs.
+- Stripe, email sender and Slack credentials are not connected or used yet. Add them through Lovable's integration setup at their implementation checkpoints; no private key belongs in this repository.
+
+### Verification
+
+```sh
+bunx vitest run src/test/database-access.test.ts src/test/alerts-sorting.test.ts src/test/app-routing.test.tsx src/test/plans-pricing.test.ts --maxWorkers=2
+```
+
+Database integration tests require the managed server environment; they skip when those credentials are absent. They create and remove a temporary verified test account and subscription, compare all nine sample reports to the original content, test direct anonymous/free/subscriber reads and role escalation, and reject invalid publication attempts. Browser checks cover Cloud-fed pages, two-paragraph previews, yearly pricing and mobile overflow.

@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Check, CheckSquare, Copy, Share2 } from "lucide-react";
 import { AlertCard } from "@/components/AlertCard";
 import { ImpactBadge } from "@/components/ImpactBadge";
+import { Button } from "@/components/ui/button";
 import { formatEffectiveDate } from "@/lib/alerts";
 import type { AlertPost } from "@/types/tariff";
 
@@ -90,7 +91,7 @@ export function BlogPostLayout({ post, related }: BlogPostLayoutProps) {
             </div>
           </header>
 
-          <section
+          {!post.isLocked && <section
             aria-label="At a glance"
             className="editorial-card mt-8 border-l-4 border-l-amber-bright p-6"
           >
@@ -129,7 +130,7 @@ export function BlogPostLayout({ post, related }: BlogPostLayoutProps) {
                 </dd>
               </div>
             </dl>
-          </section>
+          </section>}
 
           <div className="mt-10 space-y-10 text-base leading-relaxed text-foreground/90">
             <section>
@@ -141,7 +142,7 @@ export function BlogPostLayout({ post, related }: BlogPostLayoutProps) {
               </div>
             </section>
 
-            <section>
+            {!post.isLocked && <><section>
               <h2 className="font-serif text-2xl font-semibold text-foreground">Who is affected</h2>
               <div className="mt-3 space-y-4">
                 {post.sections.whoIsAffected.map((paragraph, index) => (
@@ -195,6 +196,14 @@ export function BlogPostLayout({ post, related }: BlogPostLayoutProps) {
                 ))}
               </ul>
             </section>
+
+            </>}
+
+            {post.isLocked && <section className="border-y border-border py-8">
+              <h2 className="font-serif text-2xl text-foreground">Read the complete report</h2>
+              <p className="mt-3 text-sm text-muted-foreground">Subscribe for affected HS codes, cost and timing analysis, and the full action checklist.</p>
+              <Button asChild className="mt-5"><Link to="/pricing">Compare plans</Link></Button>
+            </section>}
 
             <section>
               <h2 className="font-serif text-2xl font-semibold text-foreground">Official sources</h2>
